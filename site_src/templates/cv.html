@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="page-title"><h1>Curriculum vitae</h1>
+  <a class="button" href="{{ link('files/Yubin-Gao-CV.pdf') }}" download>Download PDF{{ icon('download') }}</a>
+</div>
+<section class="person block">
+  <img src="{{ link('images/profile.png') }}" width="132" height="132" alt="Portrait of {{ me.name }}">
+  <div><h2>{{ me.name }}</h2>
+  <p>{{ me.role }}<br>{{ me.university }}, {{ me.location }}</p>
+  {{ contact() }}</div>
+</section>
+<section class="cv block">
+  <h2>Education</h2>
+  <div>{% for dates, degree, note in me.education %}
+    <div class="degree"><strong>{{ degree }}</strong><p>{{ me.university }} · {{ dates }}{% if note %} · {{ note }}{% endif %}</p></div>
+  {% endfor %}</div>
+</section>
+<section class="cv block">
+  <h2>Technical skills</h2>
+  <dl class="skills">
+    {% for label, items in me.skills.items() %}
+    <dt>{{ label }}</dt>
+    {% for item in items.splitlines() %}
+    <dd>{{ item }}</dd>
+    {% endfor %}
+    {% endfor %}
+  </dl>
+</section>
+<section class="cv block">
+  <div><h2>Publications</h2>{{ counts() }}</div>
+  <ol>{% for p in papers %}<li><a href="{{ link(p.path) }}">{{ p.title }}</a><br>{{ authors(p) }}<br>{{ journal(p) }}</li>{% endfor %}</ol>
+</section>
+{% endblock %}

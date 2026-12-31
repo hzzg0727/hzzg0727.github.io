@@ -1,1 +1,3 @@
+User-agent: *
+Disallow: /site_src/
 Sitemap: https://hzzg0727.github.io/sitemap.xml

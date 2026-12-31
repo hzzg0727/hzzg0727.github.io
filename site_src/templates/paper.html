@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block head %}
+  <meta name="citation_title" content="{{ paper.title }}">
+  {% for author in paper.authors %}<meta name="citation_author" content="{{ author }}">
+  {% endfor %}
+  <meta name="citation_publication_date" content="{{ paper.issued|replace('-', '/') if paper.issued is defined else paper.year }}">
+  <meta name="citation_journal_title" content="{{ paper.journal }}">
+  <meta name="citation_volume" content="{{ paper.volume }}">
+  {% if paper.issue is defined %}
+  <meta name="citation_issue" content="{{ paper.issue }}">
+  {% endif %}
+  <meta name="citation_firstpage" content="{{ paper.pages.split('–')[0] }}">
+  {% if '–' in paper.pages %}
+  <meta name="citation_lastpage" content="{{ paper.pages.split('–')[1] }}">
+  {% endif %}
+  <meta name="citation_doi" content="{{ paper.doi }}">
+{% endblock %}
+{% block main %}
+<article class="paper">
+  <a class="action back" href="{{ link('publications/') }}">{{ icon('back') }}All publications</a>
+  <div class="venue">{{ paper.journal }} <span>·</span> {{ paper.month_label if paper.issued is defined else paper.year }}</div>
+  <h1>{{ paper.title }}</h1>
+  <p class="authors">{{ authors(paper) }}</p>
+  <div class="actions"><a class="button" href="{{ paper.source|default(paper.url) }}">Read paper{{ icon('up') }}</a>
+  <a href="{{ link(paper.bib) }}" download>Download BibTeX{{ icon('download') }}</a></div>
+  <section class="block abstract">
+    <h2>Abstract</h2>
+    {# A blank line separates paragraphs. A single newline follows a section heading. #}
+    {% for paragraph in paper.abstract.split('\n\n') %}
+    {% set heading, separator, body = paragraph.partition('\n') %}
+    {% if separator %}
+    <h3>{{ heading }}</h3>
+    {% endif %}
+    <p>{{ body if separator else paragraph }}</p>
+    {% endfor %}
+  </section>
+  <section class="block citation"><h2>Citation</h2>
+    <p>{{ authors(paper) }}. “{{ paper.title }}.” {{ journal(paper) }}.
+    <a href="{{ paper.url }}">{{ paper.url }}</a></p>
+  </section>
+</article>
+{% endblock %}

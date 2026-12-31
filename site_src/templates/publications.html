@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="page-title"><div><h1>Publications</h1>{{ counts() }}</div>
+<a class="action" href="{{ link('feed.xml') }}">Atom feed{{ icon('up') }}</a></div>
+<div class="tools" hidden>
+  <label class="search">{{ icon('search') }}<input type="search" aria-label="Search publications" placeholder="Search by title, author, journal or year"></label>
+  <select aria-label="Filter by topic"><option value="">All topics</option>
+    {% for key, label in me.topics.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+  </select>
+</div>
+<div role="status" class="visually-hidden" id="matches"></div>
+<div id="empty" hidden>No publications match these filters. <button type="button">Clear filters</button></div>
+{% for year, items in papers|groupby('year')|reverse %}
+<section class="year block">
+  <h2>{{ year }}</h2>
+  <div>
+    {% for p in items %}
+    <article data-topic="{{ p.topic }}" data-doi="{{ p.doi }}">
+      <h3><a href="{{ link(p.path) }}">{{ p.title }}</a></h3>
+      <p class="authors">{{ authors(p) }}</p>
+      <p class="journal">{{ journal(p) }}</p>
+      {% if p.personal_note is defined %}
+      <p class="personal-note">{{ p.personal_note }}</p>
+      {% endif %}
+      <div class="actions">
+        <a href="{{ link(p.path) }}">Abstract{{ icon('arrow') }}</a>
+        <a href="{{ p.url }}">DOI{{ icon('up') }}</a>
+        <a href="{{ link(p.bib) }}" download>BibTeX{{ icon('download') }}</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

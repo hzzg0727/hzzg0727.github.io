@@ -1,0 +1,68 @@
+{
+  "name": "Yubin Gao",
+  "role": "PhD student in Optical Engineering",
+  "university": "Zhejiang University",
+  "location": "Hangzhou, China",
+  "email": "3190101611@zju.edu.cn",
+  "links": {
+    "ORCID": "https://orcid.org/0009-0005-1901-7413",
+    "GitHub": "https://github.com/hzzg0727",
+    "ResearchGate": "https://www.researchgate.net/profile/Yubin-Gao-3"
+  },
+  "bio": "My research explores the fundamental physics and applications of optical metasurfaces. I work across the entire research process, from uncovering physical mechanisms and developing forward and inverse design methods to nanofabrication and experimental optical characterization.",
+  "education": [
+    ["2023 – Present", "PhD in Optical Engineering", "Expected 2028"],
+    ["2019 – 2023", "Bachelor’s degree in Optoelectronic Information Science and Engineering", ""]
+  ],
+  "skills": {
+    "Optical simulation": "Lumerical FDTD, COMSOL Multiphysics, CST Studio Suite, and rigorous coupled-wave analysis (RCWA)",
+    "Micro- and nanofabrication": "Electron-beam lithography (EBL) and inductively coupled plasma (ICP) etching\nThin-film deposition by electron-beam evaporation (EBE), plasma-enhanced chemical vapor deposition (PECVD), and atomic layer deposition (ALD)",
+    "Materials characterization": "Scanning electron microscopy (SEM) for nanostructure imaging, ellipsometry for thin-film analysis, and profilometry for step-height measurements",
+    "Optical characterization": "I build and align optical setups to characterize metagratings, metalenses, and metasurface holograms.",
+    "Programming and development": "Python, MATLAB, C, C++, Android applications, and WeChat Mini Programs"
+  },
+  "selected": ["2026-05-19", "2025-11-13", "2023-11-07"],
+  "topics": {
+    "phase": "Geometric phase",
+    "design": "Metasurface design",
+    "imaging": "Imaging and spectroscopy",
+    "sensing": "Remote sensing",
+    "metrology": "Precision metrology",
+    "fabrication": "Nanofabrication"
+  },
+  "research": [
+    {
+      "topic": "phase",
+      "title": "Geometric Phase and Non-Hermitian Optics",
+      "text": "How can a metasurface impart a geometric phase to linearly polarized light? I study how the polarization eigenstates of a metasurface change near a non-Hermitian exceptional point and how this behavior enables wavefront shaping.",
+      "papers": ["2026-05-19", "2026-01-cjl251239"]
+    },
+    {
+      "topic": "design",
+      "title": "Metasurface Design and Nanofabrication",
+      "text": "I use forward models to predict how nanostructures transmit light and inverse design to find geometries that produce a desired wavefront. I then fabricate the structures and measure their optical response to see how closely it matches the predictions.",
+      "papers": ["2026-02-aos251559", "2025-11-13", "2025-09-01", "2024-01-10", "2022-12-01"]
+    },
+    {
+      "topic": "imaging",
+      "title": "Imaging and Spectroscopy",
+      "text": "I study the limits of broadband focusing with metalenses and how optical design and computational reconstruction can work together to correct chromatic aberration. I also explore how an array of metasurface filters can encode an infrared spectrum in a single exposure.",
+      "papers": ["2026-05-aos252329", "2026-01-20", "2024-12-01", "2023-11-07"]
+    },
+    {
+      "topic": "metrology",
+      "compact": true,
+      "title": "Precision Optical Metrology",
+      "text": "I co-authored two reviews on the use of metasurfaces for picometer-scale displacement measurements and alignment in photolithography.",
+      "papers": ["2026-01-aos251518", "2025-04-30"]
+    }
+  ],
+  "news": [
+    ["2026-05-19", "Our work on geometric phase for linearly polarized light appeared in"],
+    ["2026-01-20", "Our study of a near-infrared metalens camera appeared in"],
+    ["2025-11-13", "Yaoguang Ma and I published a tutorial on flat optics in"]
+  ],
+  "projects": [],
+  "blog": [],
+  "life": []
+}

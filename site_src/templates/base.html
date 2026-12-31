@@ -1,0 +1,38 @@
+{% from "ui.html" import icon, authors, journal, contact, counts %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if path %}{{ title }} · {{ me.name }}{% else %}{{ me.name }} · Optical Engineering, {{ me.university }}{% endif %}</title>
+  <meta name="description" content="{{ summary }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" type="application/atom+xml" href="{{ link('feed.xml') }}" title="Publications by {{ me.name }}">
+  <link rel="icon" type="image/svg+xml" href="{{ link('assets/mark.svg') }}">
+  <link rel="stylesheet" href="{{ link('assets/site.css') }}">
+  <script defer src="{{ link('assets/site.js') }}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap bar">
+    <a href="{{ link('') }}" class="brand">
+      <span class="brand-photo"><img src="{{ link('images/goose.png') }}" alt="" width="475" height="475"></span>
+      {{ me.name }}
+    </a>
+    <nav aria-label="Main">{% for route, label in nav.items() %}
+      <a href="{{ link(route) }}"{% if route == section and path != '404.html' and path != 'sitemap/' %} aria-current="{{ 'page' if route == path else 'true' }}"{% endif %}>{{ label }}</a>
+    {% endfor %}</nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer class="wrap footer">
+  <span>© {{ year }} {{ me.name }}</span>
+  <a href="mailto:{{ me.email }}">{{ me.email }}</a>
+</footer>
+</body>
+</html>

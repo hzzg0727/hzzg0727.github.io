@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="page-title"><h1>Sitemap</h1></div>
+<ul class="block">{% for route, label in pages.items() %}<li><a href="{{ link(route) }}">{{ label }}</a></li>{% endfor %}</ul>
+{% endblock %}

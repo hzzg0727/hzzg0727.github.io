@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block main %}
+<article class="paper prose">
+  <a class="action back" href="{{ link(section) }}">{{ icon('back') }}{{ nav[section] }}</a>
+  <h1>{{ title }}</h1>
+  {{ body|safe }}
+</article>
+{% endblock %}

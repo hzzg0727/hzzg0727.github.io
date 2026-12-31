@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="intro">
+    <h1>{{ me.name }}</h1>
+    <div class="role">{{ me.role }}<br><a href="https://www.zju.edu.cn/english/">{{ me.university }}</a></div>
+    <p>{{ me.bio }}</p>
+    {{ contact() }}
+  </div>
+  <img class="wave" src="{{ link('images/wave.svg') }}" width="800" height="500" alt="" fetchpriority="high">
+</section>
+<section class="featured block">
+  <div class="section-head">
+    <h2>Selected publications</h2>
+    <a class="action" href="{{ link('publications/') }}">View all<span class="wide"> publications</span>{{ icon('arrow') }}</a>
+  </div>
+  <div class="trio">
+    {% for key in me.selected %}
+    {% set p = by_id[key] %}
+    <a class="feature" href="{{ link(p.path) }}">
+      <div class="figure"><img src="{{ link('images/'+p.topic+'.svg') }}" alt="" width="600" height="320"></div>
+      <div class="venue">{{ p.journal }} <span>·</span> {{ p.year }}</div>
+      <h3>{{ p.title }}</h3>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="block news">
+  <h2>Recent news</h2>
+  {% for key, line in me.news %}
+  {% set p = by_id[key] %}
+  <div class="news-item">
+    <time datetime="{{ p.month }}">{{ p.month_label }}</time>
+    <p>{{ line }} <a href="{{ link(p.path) }}"><cite>{{ p.journal }}</cite></a>.</p>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

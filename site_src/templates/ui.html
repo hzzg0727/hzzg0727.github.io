@@ -1,0 +1,28 @@
+{% macro icon(key) -%}
+<svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+{% if key == 'arrow' %}<path d="M4 12h16m-6-6 6 6-6 6"/>
+{% elif key == 'up' %}<path d="M6 18 18 6M7 6h11v11"/>
+{% elif key == 'back' %}<path d="M20 12H4m6 6-6-6 6-6"/>
+{% elif key == 'download' %}<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+{% elif key == 'search' %}<circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/>
+{% elif key == 'mail' %}<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/>
+{% elif key == 'GitHub' %}<path fill="currentColor" stroke="none" d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2c-3.1.67-3.76-1.31-3.76-1.31-.5-1.32-1.25-1.67-1.25-1.67-1.03-.69.07-.67.07-.67 1.12.07 1.72 1.15 1.72 1.15 1 1.71 2.62 1.21 3.26.93.1-.73.4-1.22.72-1.5-2.48-.28-5.1-1.25-5.1-5.53 0-1.22.44-2.23 1.15-3.01-.12-.28-.49-1.42.1-2.97 0 0 .93-.3 3.08 1.15 1.84-.5 3.84-.5 5.68 0 2.15-1.45 3.07-1.15 3.07-1.15.6 1.55.23 2.69.11 2.97a4.3 4.3 0 0 1 1.15 3.01c0 4.3-2.62 5.25-5.12 5.52.4.35.76 1.03.76 2.08v3c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/>
+{% elif key == 'ORCID' %}<circle cx="12" cy="12" r="11" stroke="none" fill="currentColor"/><path stroke="white" d="M7.25 10v7m4-9v9h2.1a4.5 4.5 0 1 0 0-9Z"/><circle fill="white" stroke="none" cx="7.25" cy="7" r="1.1"/>
+{% elif key == 'ResearchGate' %}<text x="1.5" y="20" font-family="Georgia, serif" font-weight="bold" font-size="21" fill="currentColor" stroke="none">R<tspan x="15" y="10" font-size="10">G</tspan></text>
+{% endif %}</svg>
+{%- endmacro %}
+{% macro authors(p) -%}
+{% for a in p.authors %}{% if a == me.name %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+{%- endmacro %}
+{% macro contact() -%}
+<div class="contact">
+  <a href="mailto:{{ me.email }}">{{ icon('mail') }}Email</a>
+  {% for label, href in me.links.items() %}<a href="{{ href }}">{{ icon(label) }}{{ label }}</a>{% endfor %}
+</div>
+{%- endmacro %}
+{% macro journal(p) -%}
+<cite>{{ p.journal }}</cite> <b>{{ p.volume }}</b>{% if p.issue is defined %}({{ p.issue }}){% endif %}, {{ p.pages }} ({{ p.year }}){% if p.language is defined %} (in {{ p.language }}){% endif %}
+{%- endmacro %}
+{% macro counts() -%}
+<p class="paper-count">{{ papers|length }} journal articles · {{ first_count }} as first author</p>
+{%- endmacro %}

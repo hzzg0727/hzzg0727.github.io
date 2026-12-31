@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ me.name|e }} · Publications</title>
+  <link rel="self" href="{{ host }}/feed.xml"/>
+  <link href="{{ host }}/publications/"/>
+  <id>{{ host }}/publications/</id>
+  <updated>{{ last_updated }}</updated>
+  <author><name>{{ me.name|e }}</name></author>
+  {% for p in papers %}
+  <entry>
+    <title>{{ p.title|e }}</title>
+    <link href="{{ host }}/{{ p.path }}"/>
+    <id>{{ p.url|e }}</id>
+    <updated>{{ p.updated }}</updated>
+    <summary>{{ p.summary|e }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

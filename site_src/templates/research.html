@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="page-title">
+  <h1>Research</h1>
+  <a class="action" href="{{ link('publications/') }}">All publications{{ icon('arrow') }}</a>
+</div>
+{% for r in me.research %}
+{% set compact = r.compact|default(false) %}
+<section id="{{ r.topic }}" class="area block{% if compact %} area-compact{% endif %}" aria-labelledby="{{ r.topic }}-title">
+  {% if compact %}
+  <h2 id="{{ r.topic }}-title">{{ r.title }}</h2>
+  {% else %}
+  <div class="figure"><img src="{{ link('images/'+r.topic+'.svg') }}" width="600" height="320" alt=""></div>
+  {% endif %}
+  <div>
+    {% if not compact %}<h2 id="{{ r.topic }}-title">{{ r.title }}</h2>{% endif %}
+    <p>{{ r.text }}</p>
+    <details class="related">
+      <summary>{{ r.papers|length }} related publication{{ 's' if r.papers|length != 1 }}</summary>
+      <ul>
+        {% for key in r.papers %}
+        {% set p = by_id[key] %}
+        <li>
+          <a href="{{ link(p.path) }}">{{ p.title }}{{ icon('arrow') }}</a>
+          <span>{{ p.journal }} · {{ p.year }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
